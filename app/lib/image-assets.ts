@@ -7,6 +7,10 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
   "/assets/gmfb-logo.png": {
     "src": "/images/optimized/gmfb-logo-76a7e4c5102c.webp"
   },
+  "/assets/mitchell-construction-tendering.png": {
+    "src": "/images/optimized/mitchell-construction-tendering-b365fea2319a.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4WAoAAAAQAAAABwAACQAAQUxQSDYAAAABuS5E9D/AoJEkRX18/7be9KtiZiYHERMwAXokl8llWgjFAKAVwqWFv4WbFbBqZDKZBArOCGdWUDggVAAAALABAJ0BKggACgADgFolsAJ0AMB+YgAA/tKVxuQA2mYXrHhza/QP57CPpGc9lAV8F+01v59iGo2TGtUa4oijxKAGiceueeWGjMeXlJz9l+CT8nwAAA=="
+  },
   "/assets/pink-beluga-poster.png": {
     "src": "/images/optimized/pink-beluga-poster-95fc64578a77.webp",
     "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoGAAoAA4BaJQAAXOhM40GAAP7ts7anKf+pqbwJd3Y4y5nQHgYfhcqnTEDnrndAAAA="
@@ -14,6 +18,10 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
   "/assets/tendering-proposal.png": {
     "src": "/images/optimized/tendering-proposal-6a040a4b72e3.webp",
     "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoHAAoAA4BaJYwAAudi6cR/wAAA/u7zacMYfxQ5aHCXG92ajwmfdvyow/MAxRGDzIoBIFAA"
+  },
+  "/assets/zion-fire-capability.png": {
+    "src": "/images/optimized/zion-fire-capability-b36984660a80.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4WAoAAAAQAAAABgAACQAAQUxQSDYAAAABf6CgjSQlF8Zn/1bfRkTEH7gFIdAUx34AVZFtUJcAtJFFFZ18CqPQK0JE/+eg01kBedGZCiNWUDggWAAAAPABAJ0BKgcACgADgFolsAJ0AQ6WAkRfKAD+bAXm/nmJrFX/F/Bnn3L3EZhkfwwofW8qoitniWeJ+ftHcvmLBYF1k7Eau9grsJ5EXk0tjL56v+E5f0SgAAA="
   },
   "/figma/about.png": {
     "src": "/images/optimized/about-a7f4811fe87c.webp",

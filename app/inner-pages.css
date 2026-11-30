@@ -155,6 +155,8 @@
 .project-carousel--documents .project-carousel__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-carousel--documents .project-carousel__image { height: 510px; border: 1px solid #adadad; border-radius: 40px; }
 .project-carousel--documents figcaption { align-items: flex-start; flex-direction: column; }
+.project-carousel--documents .project-carousel__document .project-carousel__image { background: #f5f5f5; }
+.project-carousel__document-label { position: absolute; bottom: 20px; left: 20px; background: #090909; padding: 10px 12px; color: #fff; font-size: 11px; font-weight: 600; text-transform: uppercase; }
 .portfolio-video, .portfolio-marketing__grid figure { min-width: 0; margin: 0; }
 .portfolio-video video { display: block; width: 100%; height: 500px; border-radius: 40px; background: #080808; object-fit: cover; }
 .portfolio-marketing__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }

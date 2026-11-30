@@ -14,6 +14,8 @@ const websites = [
 const documents = [
   { title: "Residential capability statement", category: "Capability statement", image: "/figma/pages/portfolio-media-block7.png" },
   { title: "Allendale Electrical", category: "Capability statement", image: "/figma/pages/portfolio-media-block8.png" },
+  { title: "Mitchell Construction", category: "Tendering", image: "/assets/mitchell-construction-tendering.png", documentCover: true },
+  { title: "Zion Fire", category: "Capability statement", image: "/assets/zion-fire-capability.png", documentCover: true },
 ];
 const reviews = [
   { name: "Josh M.", role: "Residential builder", quote: "GMFB cut through the noise and gave us a clear plan. The leads are better, and the whole team knows what good looks like now." },
