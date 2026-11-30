@@ -10,6 +10,9 @@ const websites = [
   { title: "Mitchell Construction", category: "Builders", image: "/figma/pages/portfolio-media-block3.png" },
   { title: "Visionary Outdoor Solutions", category: "Landscaping", image: "/figma/pages/portfolio-media-block4.png" },
   { title: "Williams Drainage", category: "Civil", image: "/figma/pages/portfolio-media-block5.png" },
+  { title: "Narlo Builders", category: "Builders", image: "/assets/website-narlo-builders.png" },
+  { title: "Travis Wood Builders", category: "Builders", image: "/assets/website-travis-wood-builders.png" },
+  { title: "FLWLSS Carpentry", category: "Carpentry", image: "/assets/website-flwlss-carpentry.png" },
 ];
 const documents = [
   { title: "Residential capability statement", category: "Capability statement", image: "/figma/pages/portfolio-media-block7.png" },

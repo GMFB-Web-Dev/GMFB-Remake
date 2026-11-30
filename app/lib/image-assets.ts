@@ -19,6 +19,18 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
     "src": "/images/optimized/tendering-proposal-6a040a4b72e3.webp",
     "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoHAAoAA4BaJYwAAudi6cR/wAAA/u7zacMYfxQ5aHCXG92ajwmfdvyow/MAxRGDzIoBIFAA"
   },
+  "/assets/website-flwlss-carpentry.png": {
+    "src": "/images/optimized/website-flwlss-carpentry-64cd8636c6ed.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoKAAUAA4BaJZwAAudKCcCuAAD+5FahwBcIKa+DDEofq4nS0+p3hTl4AAA="
+  },
+  "/assets/website-narlo-builders.png": {
+    "src": "/images/optimized/website-narlo-builders-fbffa951f49b.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoKAAUAA4BaJaQAAp/UOfcAAP7Zm3AJbf2Pkm4oc0nZzwgA"
+  },
+  "/assets/website-travis-wood-builders.png": {
+    "src": "/images/optimized/website-travis-wood-builders-c6bc2e50e570.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoKAAUAA4BaJYwCdAEf3TjpwAD+8YVlG4TTMBVBmoR/bzWfzvd9y4AA"
+  },
   "/assets/zion-fire-capability.png": {
     "src": "/images/optimized/zion-fire-capability-b36984660a80.webp",
     "blurDataURL": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4WAoAAAAQAAAABgAACQAAQUxQSDYAAAABf6CgjSQlF8Zn/1bfRkTEH7gFIdAUx34AVZFtUJcAtJFFFZ18CqPQK0JE/+eg01kBedGZCiNWUDggWAAAAPABAJ0BKgcACgADgFolsAJ0AQ6WAkRfKAD+bAXm/nmJrFX/F/Bnn3L3EZhkfwwofW8qoitniWeJ+ftHcvmLBYF1k7Eau9grsJ5EXk0tjL56v+E5f0SgAAA="

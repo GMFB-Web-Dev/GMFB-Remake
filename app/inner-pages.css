@@ -139,6 +139,7 @@
 .portfolio-websites .page-heading { font-size: clamp(42px, 4.5vw, 72px); letter-spacing: -.04em; }
 .project-carousel--websites { position: relative; }
 .project-carousel--websites figure { overflow: hidden; border: 1px solid #29282e; border-radius: 14px; }
+.project-carousel--websites .project-carousel__track > figure:nth-child(n+4) { display: none; }
 .project-carousel--websites .project-carousel__image { height: auto; aspect-ratio: 1.19; border-radius: 0; }
 .project-carousel--websites figcaption { min-height: 50px; padding: 6px; }
 .project-carousel--websites h3 { font-size: clamp(14px, 1.12vw, 18px); }
