@@ -15,6 +15,11 @@ const documents = [
   { title: "Residential capability statement", category: "Capability statement", image: "/figma/pages/portfolio-media-block7.png" },
   { title: "Allendale Electrical", category: "Capability statement", image: "/figma/pages/portfolio-media-block8.png" },
 ];
+const reviews = [
+  { name: "Josh M.", role: "Residential builder", quote: "GMFB cut through the noise and gave us a clear plan. The leads are better, and the whole team knows what good looks like now." },
+  { name: "Sarah T.", role: "Commercial contractor", quote: "They understood our business quickly and turned a complicated capability story into something clients actually wanted to read." },
+  { name: "Mike R.", role: "Electrical services", quote: "Practical, honest and always focused on the result. We stopped chasing every job and started winning the right ones." },
+];
 export default function PortfolioPage() {
   return (
     <main className="inner-page portfolio-page">
@@ -28,6 +33,18 @@ export default function PortfolioPage() {
       <section className="page-section portfolio-marketing"><SectionHeading>Marketing <span>&amp; content.</span></SectionHeading><figure className="portfolio-video"><video controls playsInline preload="none" poster={optimizedImageSource("/assets/pink-beluga-poster.png")} aria-label="Pink Beluga campaign video"><source src="/assets/pink-beluga.m4v" type="video/mp4" /></video><figcaption><h3>Pink Beluga</h3><span>Campaign</span></figcaption></figure><div className="portfolio-marketing__grid"><figure><Media src="/figma/pages/portfolio-media-block6.png" alt="Aerial content of a Latham Construction project" /><figcaption><h3>Latham Construction</h3><span>Video series</span></figcaption></figure><a href="https://davidreidhomes.co.nz/" target="_blank" rel="noopener noreferrer"><Media src="/assets/david-reid-land.png" alt="David Reid Homes marketing content" position="center 65%" /><div className="portfolio-caption"><h3>David Reid Homes</h3><span>Media content</span></div></a></div></section>
       <section className="page-section portfolio-documents"><SectionHeading>Tendering <span>&amp; capability.</span></SectionHeading><ProjectCarousel projects={documents} name="capability projects" documents /></section>
       <section id="client-stories" className="page-section portfolio-stories"><SectionHeading>Their words, <span>not ours.</span></SectionHeading><StoryGrid featured /></section>
+      <section id="client-reviews" className="page-section portfolio-reviews">
+        <SectionHeading>Good work gets <span>talked about.</span></SectionHeading>
+        <div className="reviews-grid" data-reveal>
+          {reviews.map((review) => (
+            <article key={review.name}>
+              <p className="review-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></p>
+              <blockquote>“{review.quote}”</blockquote>
+              <div><h3>{review.name}</h3><p>{review.role}</p></div>
+            </article>
+          ))}
+        </div>
+      </section>
       <CallToAction image="/figma/cta.png" />
     </main>
   );

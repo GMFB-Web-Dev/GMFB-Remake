@@ -177,13 +177,15 @@
 .story-grid--featured .story-card--lead .story-card__image { height: 100%; min-height: 360px; aspect-ratio: 1.48; border-radius: 10px 0 0 10px; }
 .story-grid--featured .story-card--lead .story-card__copy { justify-content: center; padding: clamp(28px, 4.4vw, 64px); }
 .story-grid--featured .story-card--lead .story-card__summary { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.4; }
+.portfolio-reviews { background: #090909; padding-block: 40px 24px; }
+.portfolio-reviews > .page-heading { line-height: 1.05; }
 .reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.reviews-grid article { display: flex; min-height: 310px; flex-direction: column; align-items: flex-start; gap: 22px; border: 1px solid var(--line); border-radius: 12px; background: #0a0a0a; padding: 32px; }
+.reviews-grid article { display: flex; min-width: 0; min-height: 330px; flex-direction: column; align-items: flex-start; gap: 22px; border: 1px solid #29282e; border-radius: 14px; background: #090909; padding: 32px; }
 .reviews-grid p, .reviews-grid h3, .reviews-grid blockquote { margin: 0; }
-.review-stars { color: #b454ff; letter-spacing: 3px; }
-.reviews-grid blockquote { flex: 1; font-size: 16px; line-height: 1.5; }
+.review-stars { color: var(--purple); font-size: 18px; line-height: 1.5; }
+.reviews-grid blockquote { color: #f5f5f5; font-size: 18px; line-height: 1.45; }
 .reviews-grid h3 { font-size: 16px; font-weight: 800; text-transform: uppercase; }
-.reviews-grid article > div p { margin-top: 5px; color: #b3b3b3; font-size: 16px; }
+.reviews-grid article > div p { margin-top: 5px; color: #b3b3b3; font-size: 18px; text-transform: uppercase; }
 
 .blog-featured { display: grid; min-height: 586px; grid-template-columns: minmax(0, 690fr) minmax(0, 560fr); align-items: center; gap: 62px; }
 .blog-featured__media { position: relative; }
@@ -277,7 +279,7 @@
   .story-grid--featured .story-card--lead { padding: 0; }
   .story-grid--featured .story-card--lead .story-card__copy { padding: 28px; }
   .reviews-grid { grid-template-columns: 1fr; }
-  .reviews-grid article { min-height: 0; }
+  .reviews-grid article { min-height: 260px; }
   .blog-featured__media .page-media { height: min(520px, 75vw); }
   .blog-articles__heading { align-items: flex-start; flex-direction: column; }
   .article-row { grid-template-columns: 220px minmax(0, 1fr); gap: 24px; }
