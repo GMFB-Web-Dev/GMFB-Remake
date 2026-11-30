@@ -70,24 +70,36 @@ export function Showreel() {
 }
 
 export function StoryGrid({ featured = false }: { featured?: boolean }) {
-  const [selected, setSelected] = useState<number | null>(null);
-  const activeStory = selected === null ? null : testimonials[selected];
+  const [selected, setSelected] = useState<string | null>(null);
+  const activeStory = testimonials.find((story) => story.id === selected);
+  const stories = featured
+    ? [...testimonials.filter((story) => story.id === "visionary-outdoor-solutions"), ...testimonials.filter((story) => story.id !== "visionary-outdoor-solutions")]
+    : testimonials;
   return (
     <>
       <div className={`story-grid${featured ? " story-grid--featured" : ""}`} data-reveal>
-        {testimonials.map((story, index) => (
-          <article key={story.id} className="story-card">
-            <button type="button" className="story-card__image" onClick={() => setSelected(index)} aria-label={`Watch ${story.company} — ${story.kind.toLowerCase()}`}>
-              <Image src={story.poster} alt={`${story.company} video preview`} fill sizes="(max-width: 900px) 100vw, 33vw" className="object-cover" />
+        {stories.map((story, index) => (
+          <article key={story.id} className={`story-card${featured && index === 0 ? " story-card--lead" : ""}`}>
+            <button type="button" className="story-card__image" onClick={() => setSelected(story.id)} aria-label={`Watch ${story.company} — ${story.kind.toLowerCase()}`}>
+              <Image src={story.poster} alt={`${story.company} video preview`} fill sizes={featured ? "(max-width: 620px) calc(100vw - 48px), 45vw" : "(max-width: 900px) 100vw, 33vw"} className="object-cover" />
               <span className="absolute inset-0 bg-black/15" />
               <PlayIcon />
               <span className="story-card__duration">{story.duration}</span>
             </button>
             <div className="story-card__copy">
+              {featured ? <>
+                <span className="story-card__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <p className="story-card__summary">{story.summary}</p>
+                <div className="story-card__attribution">
+                  <h3>{story.speaker || story.company}</h3>
+                  <p className="story-card__details">{story.speaker ? story.company : story.sector}</p>
+                </div>
+              </> : <>
               <span className="story-card__kind">{story.kind}</span>
               <h3>{story.company}</h3>
               <p className="story-card__details">{story.speaker ? `${story.speaker} · ` : ""}{story.sector}</p>
               <p className="story-card__summary">{story.summary}</p>
+              </>}
               <a href={story.sourceUrl} target="_blank" rel="noopener noreferrer" className="story-card__source" aria-label={`View ${story.company} original reel on Instagram`}>View original reel</a>
             </div>
           </article>

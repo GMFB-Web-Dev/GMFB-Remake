@@ -159,7 +159,24 @@
 .portfolio-video video { display: block; width: 100%; height: 500px; border-radius: 40px; background: #080808; object-fit: cover; }
 .portfolio-marketing__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .portfolio-marketing__grid .page-media { height: 360px; }
-.story-grid--featured { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; }
+.portfolio-stories { gap: 38px; background: #090909; padding-block: 48px; }
+.portfolio-stories > .page-heading { font-size: clamp(42px, 4.3vw, 64px); }
+.story-grid--featured { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 24px; }
+.story-grid--featured .story-card { gap: 22px; border-radius: 20px; background: #0d0d10; padding: 24px; }
+.story-grid--featured .story-card__image { height: auto; aspect-ratio: 2.4; border-radius: 10px; }
+.story-grid--featured .media-play { width: 56px; height: 56px; }
+.story-grid--featured .story-card__copy { gap: 18px; }
+.story-grid--featured .story-card__number { color: var(--purple); font-size: 12px; font-weight: 800; }
+.story-grid--featured .story-card__summary { color: #fff; font-size: 16px; line-height: 1.5; }
+.story-grid--featured .story-card__attribution { display: grid; gap: 4px; }
+.story-grid--featured .story-card__attribution h3 { font-size: 14px; font-weight: 700; }
+.story-grid--featured .story-card__details { color: #a3a1aa; }
+.story-grid--featured .story-card__source { margin-top: 0; padding: 0; font-size: 12px; }
+.story-grid--featured .story-card__duration { font-size: 12px; }
+.story-grid--featured .story-card--lead { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); gap: 0; overflow: hidden; background: #111116; padding: 0; }
+.story-grid--featured .story-card--lead .story-card__image { height: 100%; min-height: 360px; aspect-ratio: 1.48; border-radius: 10px 0 0 10px; }
+.story-grid--featured .story-card--lead .story-card__copy { justify-content: center; padding: clamp(28px, 4.4vw, 64px); }
+.story-grid--featured .story-card--lead .story-card__summary { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.4; }
 .reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .reviews-grid article { display: flex; min-height: 310px; flex-direction: column; align-items: flex-start; gap: 22px; border: 1px solid var(--line); border-radius: 12px; background: #0a0a0a; padding: 32px; }
 .reviews-grid p, .reviews-grid h3, .reviews-grid blockquote { margin: 0; }
@@ -255,7 +272,10 @@
   .project-carousel--websites figcaption > span { padding: 5px 9px; font-size: 12px; }
   .portfolio-video video { height: min(500px, 60vw); }
   .portfolio-marketing__grid .page-media { height: 260px; }
-  .story-grid--featured { grid-template-columns: 1fr; }
+  .story-grid--featured .story-card--lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .story-grid--featured .story-card { padding: 20px; }
+  .story-grid--featured .story-card--lead { padding: 0; }
+  .story-grid--featured .story-card--lead .story-card__copy { padding: 28px; }
   .reviews-grid { grid-template-columns: 1fr; }
   .reviews-grid article { min-height: 0; }
   .blog-featured__media .page-media { height: min(520px, 75vw); }
@@ -285,6 +305,8 @@
   .project-carousel--documents .project-carousel__image { height: 400px; }
   .portfolio-marketing__grid, .story-grid--featured { grid-template-columns: 1fr; }
   .story-grid--featured .story-card__image { height: auto; aspect-ratio: 16 / 9; }
+  .story-grid--featured .story-card--lead { grid-template-columns: 1fr; }
+  .story-grid--featured .story-card--lead .story-card__image { min-height: 0; height: auto; aspect-ratio: 1.48; border-radius: 10px 10px 0 0; }
   .article-row { grid-template-columns: 1fr; gap: 22px; }
   .article-row__image { height: auto; aspect-ratio: 1.58; }
   .article-content > .page-media { height: 280px; }
