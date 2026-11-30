@@ -4,12 +4,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { services } from "../lib/services";
-
-const stories = [
-  { name: "Marc", company: "Visionary Outdoor Solutions", image: "/figma/testimonial-marc.png", featuredImage: "/figma/pages/portfolio-video-thumbnail.png", quote: "We went from relying on word of mouth to having a proper engine behind the business. The quality of enquiry changed almost immediately." },
-  { name: "Craig", company: "Allendale Electrical", image: "/figma/testimonial-craig.png", featuredImage: "/figma/pages/portfolio-video-thumbnail1.png", quote: "They made us look like the business we’d grown into. The capability work gave us confidence in bigger rooms and bigger tenders." },
-  { name: "Kane", company: "Latham Construction", image: "/figma/testimonial-kane.png", featuredImage: "/figma/pages/portfolio-video-thumbnail2.png", quote: "No buzzwords. Just a smart team who got under the bonnet, challenged us and helped us build something that actually works." },
-];
+import { testimonials } from "../lib/testimonials";
+import { VideoDialog } from "./video-dialog";
 
 export function ScrollReveal() {
   const pathname = usePathname();
@@ -59,24 +55,6 @@ function PlayIcon() {
   return <span className="media-play" aria-hidden="true"><Image src="/figma/play.svg" alt="" width={24} height={24} /></span>;
 }
 
-function MediaDialog({ title, image, onClose }: { title: string; image: string; onClose: () => void }) {
-  useEffect(() => {
-    const close = (event: KeyboardEvent) => event.key === "Escape" && onClose();
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [onClose]);
-
-  return (
-    <div className="media-dialog" role="dialog" aria-modal="true" aria-label={title} onMouseDown={onClose}>
-      <div className="media-dialog__panel" onMouseDown={(event) => event.stopPropagation()}>
-        <button type="button" className="media-dialog__close" onClick={onClose} aria-label="Close">×</button>
-        <div className="relative aspect-video"><Image src={image} alt="" fill sizes="90vw" className="object-cover" /></div>
-        <div className="media-dialog__copy"><span>GMFB story</span><h3>{title}</h3><p>Full case study video coming soon. Talk to us about what a practical growth system could look like for your business.</p><a className="gmfb-button" href="mailto:support@gmfb.co.nz?subject=Tell%20me%20more">Tell me more</a></div>
-      </div>
-    </div>
-  );
-}
-
 export function Showreel() {
   const [open, setOpen] = useState(false);
   return (
@@ -86,24 +64,36 @@ export function Showreel() {
         <span className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/20" />
         <PlayIcon />
       </button>
-      {open && <MediaDialog title="We’re here to help you win" image="/figma/showreel.png" onClose={() => setOpen(false)} />}
+      {open && <VideoDialog title="What is GMFB Ltd?" src="/videos/gmfb-introduction.mp4" poster="/figma/showreel.png" onClose={() => setOpen(false)} />}
     </>
   );
 }
 
 export function StoryGrid({ featured = false }: { featured?: boolean }) {
   const [selected, setSelected] = useState<number | null>(null);
+  const activeStory = selected === null ? null : testimonials[selected];
   return (
     <>
       <div className={`story-grid${featured ? " story-grid--featured" : ""}`} data-reveal>
-        {stories.map((story, index) => (
-          <button key={story.name} type="button" className="story-card" onClick={() => setSelected(index)} aria-label={`Open ${story.name}'s story`}>
-            <span className="story-card__image"><Image src={featured ? story.featuredImage : story.image} alt={`${story.name} from ${story.company}`} fill sizes={featured ? "(max-width: 800px) 100vw, 50vw" : "(max-width: 800px) 100vw, 33vw"} className="object-cover" /><span className="absolute inset-0 bg-black/35" /><PlayIcon /></span>
-            {featured ? <span className="story-card__copy"><span className="story-card__quote">“{story.quote}”</span><span className="story-card__meta"><strong>{story.name}</strong><span>{story.company}</span></span></span> : <span className="story-card__meta"><strong>{story.name}</strong><span>{story.company}</span></span>}
-          </button>
+        {testimonials.map((story, index) => (
+          <article key={story.id} className="story-card">
+            <button type="button" className="story-card__image" onClick={() => setSelected(index)} aria-label={`Watch ${story.company} — ${story.kind.toLowerCase()}`}>
+              <Image src={story.poster} alt={`${story.company} video preview`} fill sizes="(max-width: 900px) 100vw, 33vw" className="object-cover" />
+              <span className="absolute inset-0 bg-black/15" />
+              <PlayIcon />
+              <span className="story-card__duration">{story.duration}</span>
+            </button>
+            <div className="story-card__copy">
+              <span className="story-card__kind">{story.kind}</span>
+              <h3>{story.company}</h3>
+              <p className="story-card__details">{story.speaker ? `${story.speaker} · ` : ""}{story.sector}</p>
+              <p className="story-card__summary">{story.summary}</p>
+              <a href={story.sourceUrl} target="_blank" rel="noopener noreferrer" className="story-card__source" aria-label={`View ${story.company} original reel on Instagram`}>View original reel</a>
+            </div>
+          </article>
         ))}
       </div>
-      {selected !== null && <MediaDialog title={`${stories[selected].name} — ${stories[selected].company}`} image={featured ? stories[selected].featuredImage : stories[selected].image} onClose={() => setSelected(null)} />}
+      {activeStory && <VideoDialog title={`${activeStory.company} — ${activeStory.kind}`} src={activeStory.video} poster={activeStory.poster} portrait={activeStory.portrait} onClose={() => setSelected(null)} />}
     </>
   );
 }
