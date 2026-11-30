@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // Optimized photographs have content-hashed URLs, so cached versions stay valid.
+    minimumCacheTTL: 2678400,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/app/components/site-image";
 import { useState } from "react";
 
 type Project = { title: string; category: string; image: string };

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/app/components/site-image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -26,15 +26,15 @@ export function PageHero({ title, accent, image, alt, position = "center", opaci
 }
 
 export function Media({ src, alt, className = "", position = "center", style }: { src: string; alt: string; className?: string; position?: string; style?: CSSProperties }) {
-  return <div className={`page-media ${className}`} style={style}><Image src={src} alt={alt} fill sizes="(max-width: 900px) 100vw, 55vw" className="object-cover" style={{ objectPosition: position }} /></div>;
+  return <div className={`page-media ${className}`} style={style}><Image src={src} alt={alt} fill sizes="(max-width: 900px) calc(100vw - 48px), calc(55vw - 64px)" className="object-cover" style={{ objectPosition: position }} /></div>;
 }
 
-export function CallToAction({ image = "/figma/cta.png", title = "Ready to get", accent = "things moving?", copy = "Tell us what’s happening in your business and where you want to go. We’ll help work out what needs fixing and what the next move should be.", href = "/contact-us", label = "Contact", compact = false }: {
-  image?: string; title?: string; accent?: string; copy?: string; href?: string; label?: string; compact?: boolean;
+export function CallToAction({ image = "/figma/cta.png", position = "center", title = "Ready to get", accent = "things moving?", copy = "Tell us what’s happening in your business and where you want to go. We’ll help work out what needs fixing and what the next move should be.", href = "/contact-us", label = "Contact", compact = false }: {
+  image?: string; position?: string; title?: string; accent?: string; copy?: string; href?: string; label?: string; compact?: boolean;
 }) {
   return (
     <section className={`page-cta${compact ? " page-cta--compact" : ""}`}>
-      <Image src={image} alt="The GMFB team" fill sizes="100vw" className="object-cover" />
+      <Image src={image} alt="The GMFB team" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: position }} />
       <div className="page-cta__shade" />
       <div className="page-cta__copy"><SectionHeading>{title} <span>{accent}</span></SectionHeading><p>{copy}</p><ButtonLink href={href}>{label}</ButtonLink></div>
     </section>

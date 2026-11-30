@@ -1,3 +1,5 @@
+import { optimizedImageSource } from "../lib/image-assets";
+
 export function BrandMark({ large = false }: { large?: boolean }) {
   return (
     <svg
@@ -7,7 +9,7 @@ export function BrandMark({ large = false }: { large?: boolean }) {
       aria-label="GMFB — Great Marketing for Businesses"
     >
       {/* Frame the artwork without the supplied PNG's empty top and bottom margins. */}
-      <image href="/assets/gmfb-logo.png" width="1254" height="1254" />
+      <image href={optimizedImageSource("/assets/gmfb-logo.png")} width="1254" height="1254" />
     </svg>
   );
 }

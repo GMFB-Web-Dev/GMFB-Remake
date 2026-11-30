@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/app/components/site-image";
 import Link from "next/link";
 import { ButtonLink, CallToAction, Media, PageHero, SectionHeading } from "../components/site-ui";
 import { serviceDetails } from "../lib/service-details";

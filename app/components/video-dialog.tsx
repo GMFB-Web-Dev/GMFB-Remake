@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
+import { optimizedImageSource } from "../lib/image-assets";
 
 export function VideoDialog({ title, src, poster, portrait = false, onClose }: {
   title: string;
@@ -45,7 +46,7 @@ export function VideoDialog({ title, src, poster, portrait = false, onClose }: {
     >
       <h2 id={titleId} className="sr-only">{title}</h2>
       <button type="button" className="media-dialog__close" onClick={onClose} aria-label="Close video">×</button>
-      <video ref={videoRef} controls autoPlay playsInline preload="metadata" poster={poster} aria-label={title}>
+      <video ref={videoRef} controls autoPlay playsInline preload="metadata" poster={optimizedImageSource(poster)} aria-label={title}>
         <source src={src} type="video/mp4" />
         Your browser does not support embedded video. <a href={src}>Download the video</a>.
       </video>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/app/components/site-image";
 import { ServiceList, Showreel, StoryGrid } from "./components/home-interactions";
 import { ButtonLink } from "./components/site-ui";
 
@@ -27,7 +27,7 @@ export default function Home() {
     <main id="home" className="w-full overflow-x-clip bg-[#0b0b0f] text-[#f7f7f5]">
 
       <section className="home-hero" data-node-id="2004:7371">
-        <Image src="/figma/home-hero.png" alt="GMFB meeting room with a laptop displaying the GMFB brand" fill priority sizes="100vw" className="object-cover object-center" />
+        <Image src="/figma/home-hero.png" alt="GMFB meeting room with a laptop displaying the GMFB brand" fill preload sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-black/60" />
         <div className="home-hero__content" data-reveal>
           <h1><span>Get more</span><span className="text-[#8700ff]">f*kn business.</span></h1>
@@ -54,7 +54,7 @@ export default function Home() {
           <ButtonLink href="/about-us">About us</ButtonLink>
         </div>
         <figure className="home-about__media" data-reveal>
-          <Image src="/figma/about.png" alt="GMFB team member at the Auckland office" fill sizes="(max-width: 900px) 100vw, 570px" className="object-cover" />
+          <Image src="/figma/about.png" alt="GMFB team member at the Auckland office" fill sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1180px) 42vw, 570px" className="object-cover" />
           <figcaption>Auckland · NZ</figcaption>
         </figure>
       </section>
@@ -79,7 +79,7 @@ export default function Home() {
         <div id="portfolio-grid" className="home-portfolio__grid">
           {projects.map((project) => (
             <a href={project.href} target="_blank" rel="noopener noreferrer" key={project.title} className={project.className} data-reveal>
-              <div className="home-project__image"><Image src={project.image} alt={`${project.title} project`} fill sizes={project.className.includes("wide") ? "100vw" : "50vw"} className="object-cover" /></div>
+              <div className="home-project__image"><Image src={project.image} alt={`${project.title} project`} fill sizes={project.className.includes("wide") ? "(max-width: 900px) calc(100vw - 48px), calc(100vw - 128px)" : "(max-width: 900px) calc(100vw - 48px), calc(50vw - 76px)"} className="object-cover" /></div>
               <div className="home-project__meta"><strong>{project.title}</strong><span>{project.type}</span></div>
             </a>
           ))}
@@ -92,7 +92,7 @@ export default function Home() {
           <p>We can tell you what we do all day, but our clients can explain it better. Hear from Kiwi business owners about what changed, what worked and what it’s actually like having GMFB in their corner.</p>
         </div>
         <StoryGrid />
-        <ButtonLink href="/portfolio#client-stories">Client stories</ButtonLink>
+        <ButtonLink href="/portfolio">Portfolio</ButtonLink>
       </section>
 
       <section id="contact" className="home-cta" data-node-id="2004:7513">

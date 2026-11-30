@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/app/components/site-image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { services } from "../lib/services";
@@ -60,7 +60,7 @@ export function Showreel() {
   return (
     <>
       <button type="button" className="showreel" onClick={() => setOpen(true)} data-reveal aria-label="Open GMFB showreel">
-        <Image src="/figma/showreel.png" alt="GMFB showreel preview" fill sizes="100vw" className="object-cover" />
+        <Image src="/figma/showreel.png" alt="GMFB showreel preview" fill sizes="(max-width: 900px) calc(100vw - 48px), calc(100vw - 128px)" className="object-cover" />
         <span className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/20" />
         <PlayIcon />
       </button>

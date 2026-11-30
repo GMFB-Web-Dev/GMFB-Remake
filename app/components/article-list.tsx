@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/app/components/site-image";
 import Link from "next/link";
 import { useState } from "react";
 import { articles } from "../lib/articles";

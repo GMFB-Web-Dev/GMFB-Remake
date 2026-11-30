@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/app/components/site-image";
 import { ButtonLink, CallToAction, Media, PageHero, SectionHeading } from "../components/site-ui";
 import { pageCopy } from "../lib/page-copy";
 
@@ -21,7 +21,7 @@ export default function AboutPage() {
         <div className="page-copy"><SectionHeading>What makes <span>us different.</span></SectionHeading><div className="about-reasons">{pageCopy.about.reasons.map((reason) => <article key={reason.title}><span className="reason-icon"><Image src={reason.icon} alt="" width={18} height={18} /></span><div><h3>{reason.title}</h3><p>{reason.copy}</p></div></article>)}</div><ButtonLink href="/contact-us#enquiry">Book a call</ButtonLink></div>
         <Media src="/figma/pages/about-media-block1.png" alt="The GMFB team with clients at a business event" position="right center" />
       </section>
-      <CallToAction image="/figma/pages/about-homepage-cta.png" />
+      <CallToAction image="/figma/cta.png" position="center 42%" />
     </main>
   );
 }
