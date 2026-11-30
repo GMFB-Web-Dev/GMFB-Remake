@@ -57,7 +57,9 @@
 .service-detail--websites .service-detail__media > .page-media { border-radius: 30px; }
 .service-detail__media { position: relative; height: 590px; overflow: hidden; border-radius: 40px; }
 .service-detail__media > .page-media { height: 100%; }
-.service-detail__media > img + .page-media img { object-fit: contain; }
+.service-detail .service-detail__media--portrait { width: min(100%, 417px); height: auto; aspect-ratio: 838 / 1184; justify-self: center; border-radius: 16px; }
+.service-detail__media--portrait > .page-media { position: absolute; inset: 0; border-radius: inherit; }
+.service-detail__media--portrait .page-media img { object-fit: contain; }
 .service-deliverables { align-self: stretch; margin: 0; padding: 0; list-style: none; }
 .service-deliverables li { display: flex; min-height: 47px; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding: 12px 0; font-size: 14px; font-weight: 700; }
 .digital-services { align-self: stretch; }

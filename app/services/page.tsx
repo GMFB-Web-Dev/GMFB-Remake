@@ -25,8 +25,7 @@ export default function ServicesPage() {
               {service.accordion ? <div className="digital-services">{digitalServices.map((item) => <details key={item.title}><summary>{item.title}<span aria-hidden="true">+</span></summary><p>{item.copy}</p><Link href={item.href}>Talk to us</Link></details>)}</div> : <ul className="service-deliverables">{service.features.map((feature) => <li key={feature}>{feature}<Image src="/figma/pages/services-check.svg" alt="" width={18} height={18} /></li>)}</ul>}
               <ButtonLink href="/contact-us#enquiry">Get a quote</ButtonLink>
             </div>
-            <div className="service-detail__media">
-              {service.background && <Image src={service.background} alt="" fill sizes="50vw" className="object-cover" />}
+            <div className={`service-detail__media${service.portrait ? " service-detail__media--portrait" : ""}`}>
               <Media src={service.image} alt={service.alt} position={service.position} />
             </div>
           </section>

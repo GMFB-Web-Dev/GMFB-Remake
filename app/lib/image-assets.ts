@@ -11,6 +11,10 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
     "src": "/images/optimized/pink-beluga-poster-95fc64578a77.webp",
     "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoGAAoAA4BaJQAAXOhM40GAAP7ts7anKf+pqbwJd3Y4y5nQHgYfhcqnTEDnrndAAAA="
   },
+  "/assets/tendering-proposal.png": {
+    "src": "/images/optimized/tendering-proposal-6a040a4b72e3.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoHAAoAA4BaJYwAAudi6cR/wAAA/u7zacMYfxQ5aHCXG92ajwmfdvyow/MAxRGDzIoBIFAA"
+  },
   "/figma/about.png": {
     "src": "/images/optimized/about-a7f4811fe87c.webp",
     "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoIAAoAA4BaJQBOgCHfoVwAAP60EIXSBSp8SJE/cRstj1QtwDafJqm3AbrHr7ubquqPw9nva8iMIvbhHlyoGK4AAAA="
@@ -131,10 +135,6 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
   "/figma/pages/services-media-block2.png": {
     "src": "/images/optimized/services-media-block2-9d9db4ae1f94.webp",
     "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoGAAoAA4BaJQBOgCHNFbGwAPzXNt5I3yrJk7SmX/uhLRyMmk1k2ajdXUgAAA=="
-  },
-  "/figma/pages/services-media-block5.png": {
-    "src": "/images/optimized/services-media-block5-6a040a4b72e3.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoHAAoAA4BaJYwAAudi6cR/wAAA/u7zacMYfxQ5aHCXG92ajwmfdvyow/MAxRGDzIoBIFAA"
   },
   "/figma/pages/services-media-block6.png": {
     "src": "/images/optimized/services-media-block6-e0850c53e497.webp",
