@@ -15,10 +15,10 @@ const websites = [
   { title: "FLWLSS Carpentry", category: "Carpentry", image: "/assets/website-flwlss-carpentry.png" },
 ];
 const documents = [
-  { title: "Residential capability statement", category: "Capability statement", image: "/figma/pages/portfolio-media-block7.png" },
-  { title: "Allendale Electrical", category: "Capability statement", image: "/figma/pages/portfolio-media-block8.png" },
-  { title: "Mitchell Construction", category: "Tendering", image: "/assets/mitchell-construction-tendering.png", documentCover: true },
-  { title: "Zion Fire", category: "Capability statement", image: "/assets/zion-fire-capability.png", documentCover: true },
+  { title: "MR Thom & Ria Gleeson Builders", category: "Capability statement", image: "/figma/pages/portfolio-media-block7.png", download: "/downloads/MR-Thom-and-Ria-Gleeson-Builders-Capability-Statement.pdf" },
+  { title: "Allendale Electrical", category: "Capability statement", image: "/figma/pages/portfolio-media-block8.png", download: "/downloads/Allendale-Electrical-Capability-Statement.pdf" },
+  { title: "Mitchell Construction", category: "Tendering", image: "/assets/mitchell-construction-tendering.png", download: "/downloads/Mitchell-Construction-Tender-Proposal.pdf" },
+  { title: "Zion Fire", category: "Capability statement", image: "/assets/zion-fire-capability.png", download: "/downloads/Zion-Fire-Capability-Statement.pdf" },
 ];
 const reviews = [
   { name: "Josh M.", role: "Residential builder", quote: "GMFB cut through the noise and gave us a clear plan. The leads are better, and the whole team knows what good looks like now." },
