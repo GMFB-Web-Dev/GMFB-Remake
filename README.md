@@ -34,7 +34,15 @@ The shared navigation and footer live in `app/components`, with navigation desti
 
 ## Forms
 
-The Contact and Careers forms validate required fields, then open a draft addressed to `team@gmfb.co.nz` in the visitor’s email app. Visitors must send that draft themselves. Career applicants must attach their selected CV in their email app. No server-side email delivery or file upload service is configured, and the forms explain that handoff before submission.
+The Contact and Careers forms submit to `/api/enquiry`, which validates the fields and sends a plain-text email through Resend. Career applications include the CV attachment (PDF, DOC or DOCX, up to 3 MB). The form shows sending, success and error states and preserves inputs on failure. Same-origin checks, a hidden spam field and Resend idempotency keys protect the submission flow.
+
+Set these server-only environment variables in the hosting project (and in gitignored `.env.local` for local delivery):
+
+- `RESEND_API_KEY`: the existing **GMFB 2.0** sending key.
+- `CONTACT_TO`: destination email address; comma-separated addresses are supported.
+- `RESEND_FROM` (optional): verified sender override. Defaults to `GMFB Website <forms@weblaunch.co.nz>` using the account’s verified sending domain. Visitors’ email addresses are used as Reply-To.
+
+Never prefix these with `NEXT_PUBLIC_` or commit their values. Environment changes require a new deployment. A successful form response means Resend accepted the email; final delivery can be checked in Resend.
 
 ## Assets
 
@@ -46,4 +54,7 @@ David Reid Homes, Summit Builders and Allendale Electrical project links open th
 
 ```sh
 npm run build
+npm run test:enquiries
 ```
+
+The enquiry tests use Node’s built-in TypeScript support (Node 22.6+ with `--experimental-strip-types`) and mock the Resend request; they do not send real emails.
