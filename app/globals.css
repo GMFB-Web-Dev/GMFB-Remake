@@ -110,9 +110,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #b454ff; outline-offs
 .client-rail { display: flex; height: 112px; align-items: center; border-block: 1px solid #29292e; background: var(--ink); padding-block: 24px; overflow: hidden; }
 .client-rail__track { display: flex; width: max-content; height: 64px; flex: none; animation: rail 42s linear infinite; will-change: transform; }
 .client-rail__group { display: flex; min-width: 100vw; flex: none; align-items: center; justify-content: space-around; gap: 64px; padding-inline: 32px; }
-.client-logo { position: relative; height: 64px; flex: none; filter: grayscale(1); transition: filter 220ms ease, transform 220ms ease; }
+.client-logo { position: relative; height: 64px; flex: none; filter: grayscale(1); }
 .client-logo--white img { filter: brightness(0) invert(1); }
-.client-logo:hover { filter: grayscale(0); transform: translateY(-3px); }
 
 .home-heading { margin: 0; color: var(--paper); font-size: 70px; font-weight: 800; letter-spacing: -.055em; line-height: .95; text-transform: uppercase; text-wrap: balance; }
 .home-heading > span { color: var(--purple); }
@@ -200,6 +199,9 @@ button:hover .media-play { background: #9b27ff; transform: translate(-50%, -50%)
 .home-footer__links a:hover, .home-footer__links a:focus-visible { color: var(--purple); }
 .home-footer__bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-top: 1px solid var(--line); padding-top: 78px; color: #b8b8be; font-size: 12px; line-height: 18px; }
 .home-footer__bottom p { margin: 0; }
+.home-footer__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.home-footer__meta a { transition: color 180ms ease; }
+.home-footer__meta a:hover, .home-footer__meta a:focus-visible { color: #b454ff; }
 
 .media-dialog { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; overflow-y: auto; background: rgb(0 0 0 / 88%); padding: 24px; backdrop-filter: blur(12px); }
 .media-dialog__panel { position: relative; width: min(100%, 920px); overflow: hidden; border: 1px solid rgb(255 255 255 / 15%); border-radius: 28px; background: var(--panel); box-shadow: 0 30px 100px rgb(0 0 0 / 60%); }

@@ -31,7 +31,7 @@ export default function ServicesPage() {
           </section>
         </div>
       ))}
-      <CallToAction image="/figma/cta.png" accent="things moving." />
+      <CallToAction image="/figma/cta.png" accent="things moving?" />
     </main>
   );
 }

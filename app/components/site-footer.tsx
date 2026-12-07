@@ -22,7 +22,7 @@ export function SiteFooter() {
           <div className="home-footer__contact"><h3>Get in touch</h3><a href="mailto:info@gmfb.co.nz">info@gmfb.co.nz</a><a href="tel:+64212492619">021 249 2619</a><p>Auckland, New Zealand</p></div>
         </div>
       </div>
-      <div className="home-footer__bottom"><p>© 2026 GMFB. Built for better business.</p><p>Privacy&nbsp;&nbsp;·&nbsp;&nbsp;Terms&nbsp;&nbsp;·&nbsp;&nbsp;Facebook&nbsp;&nbsp;·&nbsp;&nbsp;Instagram&nbsp;&nbsp;·&nbsp;&nbsp;LinkedIn</p></div>
+      <div className="home-footer__bottom"><p>© 2026 GMFB. Built for better business.</p><nav className="home-footer__meta" aria-label="Footer policies and social links"><Link href="/privacy-policy">Privacy</Link><span aria-hidden="true">·</span><span>Terms</span><span aria-hidden="true">·</span><a href="https://www.facebook.com/GMFB.ltd/" target="_blank" rel="noopener noreferrer">Facebook</a><span aria-hidden="true">·</span><a href="https://www.instagram.com/gmfb.ltd/" target="_blank" rel="noopener noreferrer">Instagram</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/company/gmfb/home/" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav></div>
     </footer>
   );
 }

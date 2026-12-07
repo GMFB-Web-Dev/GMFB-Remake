@@ -37,36 +37,19 @@ function StatementDialog({ project, onClose }: { project: Project; onClose: () =
 export function ProjectCarousel({ projects, name, documents = false }: { projects: Project[]; name: string; documents?: boolean }) {
   const [active, setActive] = useState(0);
   const [visibleCount, setVisibleCount] = useState(documents ? 2 : 3);
-  const [running, setRunning] = useState(true);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const [tabVisible, setTabVisible] = useState(true);
   const [selected, setSelected] = useState<Project | null>(null);
   const track = useRef<HTMLDivElement>(null);
-  const region = useRef<HTMLDivElement>(null);
   const step = useRef(0);
   const reducedMotion = useRef(false);
   const maxIndex = Math.max(0, projects.length - visibleCount);
-  const autoPlaying = running && !hovered && !focused && !selected && inView && tabVisible && maxIndex > 0;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotion = () => {
-      reducedMotion.current = media.matches;
-      setRunning(!media.matches);
-    };
-    const updateVisibility = () => setTabVisible(!document.hidden);
+    const updateMotion = () => { reducedMotion.current = media.matches; };
     updateMotion();
-    updateVisibility();
     media.addEventListener("change", updateMotion);
-    document.addEventListener("visibilitychange", updateVisibility);
-    const observer = new IntersectionObserver(entries => setInView(entries[0]?.isIntersecting ?? false), { threshold: .2 });
-    if (region.current) observer.observe(region.current);
     return () => {
       media.removeEventListener("change", updateMotion);
-      document.removeEventListener("visibilitychange", updateVisibility);
-      observer.disconnect();
     };
   }, []);
 
@@ -89,22 +72,23 @@ export function ProjectCarousel({ projects, name, documents = false }: { project
   }, [projects.length]);
 
   useEffect(() => {
-    if (!autoPlaying) return;
+    const element = track.current;
+    if (!element || maxIndex < 1) return;
     const timer = window.setInterval(() => {
-      track.current?.scrollTo({ left: (active >= maxIndex ? 0 : active + 1) * step.current, behavior: reducedMotion.current ? "instant" : "smooth" });
-    }, 5000);
+      if (!step.current) return;
+      const current = Math.round(element.scrollLeft / step.current);
+      element.scrollTo({ left: (current >= maxIndex ? 0 : current + 1) * step.current, behavior: reducedMotion.current ? "instant" : "smooth" });
+    }, 4000);
     return () => window.clearInterval(timer);
-  }, [autoPlaying, active, maxIndex]);
+  }, [maxIndex]);
 
   const goTo = (index: number) => {
     const next = index < 0 ? maxIndex : index > maxIndex ? 0 : index;
     track.current?.scrollTo({ left: next * step.current, behavior: reducedMotion.current ? "instant" : "smooth" });
   };
 
-  return <div ref={region} className={`project-carousel project-carousel--${documents ? "documents" : "websites"}`} role="region" aria-roledescription="carousel" aria-label={name}
-    onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }} onPointerLeave={() => setHovered(false)}
-    onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
-    <div ref={track} className="project-carousel__track" aria-live={autoPlaying ? "off" : "polite"} onScroll={event => {
+  return <div className={`project-carousel project-carousel--${documents ? "documents" : "websites"}`} role="region" aria-roledescription="carousel" aria-label={name}>
+    <div ref={track} className="project-carousel__track" aria-live="off" onScroll={event => {
       if (step.current) setActive(Math.min(maxIndex, Math.max(0, Math.round(event.currentTarget.scrollLeft / step.current))));
     }}>
       {projects.map(project => <figure key={project.title}>
@@ -122,7 +106,6 @@ export function ProjectCarousel({ projects, name, documents = false }: { project
     </div>
     <div className="project-carousel__controls">
       <div className="project-carousel__dots">{projects.slice(0, maxIndex + 1).map((project, index) => <button key={project.title} type="button" aria-label={`Show ${project.title} first`} aria-pressed={active === index} onClick={() => goTo(index)} />)}</div>
-      <button type="button" className="project-carousel__autoplay" aria-label={`${running ? "Pause" : "Resume"} automatic ${name} scrolling`} aria-pressed={!running} onClick={() => { setRunning(value => !value); if (!running) { setFocused(false); setHovered(false); } }}>{running ? "Pause" : "Resume"}</button>
       <div className="project-carousel__arrows"><button type="button" aria-label={`Previous ${name}`} onClick={() => goTo(active - 1)}>‹</button><button type="button" aria-label={`Next ${name}`} onClick={() => goTo(active + 1)}>›</button></div>
     </div>
     {selected && <StatementDialog project={selected} onClose={() => setSelected(null)} />}
