@@ -16,6 +16,10 @@ async function filesIn(directory) {
 }
 
 const sources = new Set();
+const homepageImages = new Set([
+  "/figma/home-hero.png", "/figma/about.png", "/figma/cta.png", "/assets/team-photo.jpeg",
+  "/figma/project-david-reid.png", "/figma/project-summit.png", "/figma/project-allendale.png",
+]);
 for (const file of await filesIn(path.join(root, "app"))) {
   if (!/\.(tsx?|jsx?)$/.test(file) || file.endsWith("image-assets.ts")) continue;
   const code = await readFile(file, "utf8");
@@ -35,10 +39,12 @@ async function worker() {
     const source = queue.shift();
     const file = path.join(root, "public", source);
     const logo = /logo/i.test(source);
+    const homepage = homepageImages.has(source);
+    const highQuality = homepage || source === "/assets/IMG_4605.jpg";
     const buffer = await sharp(file)
       .rotate()
-      .resize({ width: logo ? 640 : 2200, height: logo ? 640 : 2200, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 82, effort: 5, lossless: logo })
+      .resize({ width: logo ? 640 : highQuality ? 3840 : 2200, height: logo ? 640 : highQuality ? 3840 : 2200, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: highQuality ? 94 : 82, effort: 5, lossless: logo || source === "/figma/project-david-reid.png" })
       .toBuffer();
     const hash = createHash("sha256").update(buffer).digest("hex").slice(0, 12);
     const name = `${path.basename(source, path.extname(source))}-${hash}.webp`;

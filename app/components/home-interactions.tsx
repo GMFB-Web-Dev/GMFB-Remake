@@ -2,6 +2,7 @@
 
 import Image from "@/app/components/site-image";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { services } from "../lib/services";
 import { testimonials } from "../lib/testimonials";
@@ -30,13 +31,11 @@ export function ServiceList() {
   return (
     <div id="services-list" className="service-list" data-reveal>
       {services.map((service, index) => (
-        <button
+        <Link
           key={service.number}
           id={service.id}
-          type="button"
-          aria-expanded={active === index}
+          href={`/services#${service.id}`}
           className={`service-row ${active === index ? "service-row--active" : ""}`}
-          onClick={() => setActive(active === index ? null : index)}
           onMouseEnter={() => setActive(index)}
           onMouseLeave={() => setActive(null)}
           onFocus={() => setActive(index)}
@@ -45,7 +44,7 @@ export function ServiceList() {
           <span className="service-row__number">{service.number}</span>
           <span className="service-row__body"><strong>{service.title}</strong><span>{service.copy}</span></span>
           <span className="service-row__arrow" aria-hidden="true">→</span>
-        </button>
+        </Link>
       ))}
     </div>
   );
@@ -53,20 +52,6 @@ export function ServiceList() {
 
 function PlayIcon() {
   return <span className="media-play" aria-hidden="true"><Image src="/figma/play.svg" alt="" width={24} height={24} /></span>;
-}
-
-export function Showreel() {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button type="button" className="showreel" onClick={() => setOpen(true)} data-reveal aria-label="Open GMFB showreel">
-        <Image src="/figma/showreel.png" alt="GMFB showreel preview" fill sizes="(max-width: 900px) calc(100vw - 48px), calc(100vw - 128px)" className="object-cover" />
-        <span className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/20" />
-        <PlayIcon />
-      </button>
-      {open && <VideoDialog title="What is GMFB Ltd?" src="/videos/gmfb-introduction.mp4" poster="/figma/showreel.png" onClose={() => setOpen(false)} />}
-    </>
-  );
 }
 
 export function StoryGrid({ featured = false }: { featured?: boolean }) {
@@ -89,7 +74,7 @@ export function StoryGrid({ featured = false }: { featured?: boolean }) {
             <div className="story-card__copy">
               {featured ? <>
                 <span className="story-card__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <p className="story-card__summary">{story.summary}</p>
+                <div className="story-card__quote"><span className="story-card__quote-mark story-card__quote-mark--open" aria-hidden="true">“</span><p className="story-card__summary">{story.summary}</p><span className="story-card__quote-mark story-card__quote-mark--close" aria-hidden="true">”</span></div>
                 <div className="story-card__attribution">
                   <h3>{story.speaker || story.company}</h3>
                   <p className="story-card__details">{story.speaker ? story.company : story.sector}</p>

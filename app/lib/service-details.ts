@@ -73,7 +73,6 @@ export const serviceDetails = [
     "image": "/assets/tendering-proposal.png",
     "alt": "Allendale Electrical and Communications tender proposal for the NSH Heat Pump Integration Project",
     "position": "center",
-    "portrait": true,
     "features": [
       "TENDER STRATEGY",
       "CAPABILITY STATEMENTS",

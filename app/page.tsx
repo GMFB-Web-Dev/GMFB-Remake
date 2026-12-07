@@ -1,5 +1,5 @@
 import Image from "@/app/components/site-image";
-import { ServiceList, Showreel, StoryGrid } from "./components/home-interactions";
+import { ServiceList, StoryGrid } from "./components/home-interactions";
 import { ButtonLink } from "./components/site-ui";
 
 const clientLogos = [
@@ -27,7 +27,7 @@ export default function Home() {
     <main id="home" className="w-full overflow-x-clip bg-[#0b0b0f] text-[#f7f7f5]">
 
       <section className="home-hero" data-node-id="2004:7371">
-        <Image src="/figma/home-hero.png" alt="GMFB meeting room with a laptop displaying the GMFB brand" fill preload sizes="100vw" className="object-cover object-center" />
+        <Image src="/figma/home-hero.png" alt="GMFB meeting room with a laptop displaying the GMFB brand" fill preload quality={90} sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-black/60" />
         <div className="home-hero__content" data-reveal>
           <h1><span>Get more</span><span className="text-[#8700ff]">f*kn business.</span></h1>
@@ -37,13 +37,15 @@ export default function Home() {
 
       <section className="client-rail" aria-label="Selected clients" data-node-id="2061:334">
         <div className="client-rail__track">
-          {clientLogos.map((logo) => <div key={logo.alt} className={`client-logo ${logo.className}`}><Image src={logo.src} alt={logo.alt} fill sizes="215px" className="object-contain" /></div>)}
+          {[false, true].map((duplicate) => <div key={String(duplicate)} className="client-rail__group" aria-hidden={duplicate || undefined}>
+            {clientLogos.map((logo) => <div key={logo.alt} className={`client-logo ${logo.className}`}><Image src={logo.src} alt={duplicate ? "" : logo.alt} fill quality={90} sizes="215px" className="object-contain" /></div>)}
+          </div>)}
         </div>
       </section>
 
       <section className="home-intro section-shell" data-node-id="2004:7394">
         <Heading>We’re here to <span>help you win.</span></Heading>
-        <Showreel />
+        <div className="home-intro__photo" data-reveal><Image src="/assets/team-photo.jpeg" alt="The GMFB team together at their Auckland office" fill quality={90} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1180px) calc(100vw - 80px), calc(100vw - 128px)" /></div>
       </section>
 
       <section id="about" className="home-about section-shell" data-node-id="2004:7405">
@@ -54,7 +56,7 @@ export default function Home() {
           <ButtonLink href="/about-us">About us</ButtonLink>
         </div>
         <figure className="home-about__media" data-reveal>
-          <Image src="/figma/about.png" alt="GMFB team member at the Auckland office" fill sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1180px) 42vw, 570px" className="object-cover" />
+          <Image src="/figma/about.png" alt="GMFB team member at the Auckland office" fill quality={90} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1180px) 42vw, 570px" className="object-cover" />
           <figcaption>Auckland · NZ</figcaption>
         </figure>
       </section>
@@ -79,7 +81,7 @@ export default function Home() {
         <div id="portfolio-grid" className="home-portfolio__grid">
           {projects.map((project) => (
             <a href={project.href} target="_blank" rel="noopener noreferrer" key={project.title} className={project.className} data-reveal>
-              <div className="home-project__image"><Image src={project.image} alt={`${project.title} project`} fill sizes={project.className.includes("wide") ? "(max-width: 900px) calc(100vw - 48px), calc(100vw - 128px)" : "(max-width: 900px) calc(100vw - 48px), calc(50vw - 76px)"} className="object-cover" /></div>
+              <div className="home-project__image"><Image src={project.image} alt={`${project.title} project`} fill quality={90} sizes={project.className.includes("wide") ? "(max-width: 900px) calc(100vw - 48px), calc(100vw - 128px)" : "(max-width: 900px) calc(100vw - 48px), calc(50vw - 76px)"} className="object-cover" /></div>
               <div className="home-project__meta"><strong>{project.title}</strong><span>{project.type}</span></div>
             </a>
           ))}
@@ -96,7 +98,7 @@ export default function Home() {
       </section>
 
       <section id="contact" className="home-cta" data-node-id="2004:7513">
-        <Image src="/figma/cta.png" alt="The GMFB team in their Auckland office" fill sizes="100vw" className="object-cover object-center" />
+        <Image src="/figma/cta.png" alt="The GMFB team in their Auckland office" fill quality={90} sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-black/70" />
         <div className="home-cta__content" data-reveal>
           <Heading>Ready to get <span>things moving?</span></Heading>

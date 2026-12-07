@@ -28,9 +28,11 @@ npm run start -- --hostname 127.0.0.1 --port 8080
 | Blog | `/blog` | `2004:8102` |
 | Careers | `/careers` | `2052:832` |
 
-Blog entries have individual `/blog/[slug]` routes using the titles, images and introductory copy available in Figma. The category filters and portfolio gallery controls work in the browser.
+Blog entries have individual `/blog/[slug]` routes using the redesigned titles and images, with full article bodies migrated from the original GMFB website and the supplied blog document. The category filters work in the browser. Portfolio website and capability carousels advance automatically, and capability cards offer PDF viewing and downloads.
 
-The shared navigation and footer live in `app/components`, with navigation destinations in `app/lib/navigation.ts`. About and Services have separate page links and submenu toggles. The header stays visible while scrolling, and all page heroes include the header within one viewport.
+The shared navigation and footer live in `app/components`, with navigation destinations in `app/lib/navigation.ts`. About us links directly to its page; Services has a page link and submenu toggle. Homepage service rows link to their corresponding Services sections. The redesigned footer includes service links, page navigation, info@gmfb.co.nz and 021 249 2619. The header stays visible while scrolling, and all page heroes include the header within one viewport.
+
+The homepage uses the supplied team photo below the hero and a continuously moving client logo banner. The Soul Meat portfolio video plays silently on a loop, while testimonial videos remain manually controlled.
 
 ## Forms
 

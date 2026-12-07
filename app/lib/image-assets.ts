@@ -7,13 +7,29 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
   "/assets/gmfb-logo.png": {
     "src": "/images/optimized/gmfb-logo-76a7e4c5102c.webp"
   },
+  "/assets/IMG_4605.jpg": {
+    "src": "/images/optimized/IMG_4605-f21e4bd01128.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoKAAYAA4BaJagCdAD69rrXoAD+lPtCawapTbI2ta043AL1aG/tYigsOtQEUqNtXFjc8NF536n8osxrezEfSiZBiAnMbAxlKIAAAA=="
+  },
   "/assets/mitchell-construction-tendering.png": {
     "src": "/images/optimized/mitchell-construction-tendering-b365fea2319a.webp",
     "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4WAoAAAAQAAAABwAACQAAQUxQSDYAAAABuS5E9D/AoJEkRX18/7be9KtiZiYHERMwAXokl8llWgjFAKAVwqWFv4WbFbBqZDKZBArOCGdWUDggVAAAALABAJ0BKggACgADgFolsAJ0AMB+YgAA/tKVxuQA2mYXrHhza/QP57CPpGc9lAV8F+01v59iGo2TGtUa4oijxKAGiceueeWGjMeXlJz9l+CT8nwAAA=="
   },
+  "/assets/pink-beluga-feature.png": {
+    "src": "/images/optimized/pink-beluga-feature-d1c7c1f1e264.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoGAAoAA4BaJYgCdAD0lfFxQADiIDcnrmXSdejtMXs7oyK1BgKwHF0fbmKxVqglenwpFfSqpY1XQ/eOvezZS0X1WAAAAA=="
+  },
   "/assets/pink-beluga-poster.png": {
     "src": "/images/optimized/pink-beluga-poster-95fc64578a77.webp",
     "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoGAAoAA4BaJQAAXOhM40GAAP7ts7anKf+pqbwJd3Y4y5nQHgYfhcqnTEDnrndAAAA="
+  },
+  "/assets/soul-meat-poster.jpg": {
+    "src": "/images/optimized/soul-meat-poster-c09008c61611.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoGAAoAA4BaJYgCdAD0Y70zRaWAAPvka2j0ryY4L3YRMZADVhObK6URY1BR9dfZsQfL1A8H1qaV0Tip8RZQD7BC91upV8MUQAA="
+  },
+  "/assets/team-photo.jpeg": {
+    "src": "/images/optimized/team-photo-2ade4ea50cda.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoGAAoAA4BaJQBdgCICdJaZpAD+kT0jhorD7Twgogb+XzMcVzGIaoXhfrx+tp78jvCmxOLF6igAAA=="
   },
   "/assets/tendering-proposal.png": {
     "src": "/images/optimized/tendering-proposal-6a040a4b72e3.webp",
@@ -36,15 +52,15 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
     "blurDataURL": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4WAoAAAAQAAAABgAACQAAQUxQSDYAAAABf6CgjSQlF8Zn/1bfRkTEH7gFIdAUx34AVZFtUJcAtJFFFZ18CqPQK0JE/+eg01kBedGZCiNWUDggWAAAAPABAJ0BKgcACgADgFolsAJ0AQ6WAkRfKAD+bAXm/nmJrFX/F/Bnn3L3EZhkfwwofW8qoitniWeJ+ftHcvmLBYF1k7Eau9grsJ5EXk0tjL56v+E5f0SgAAA="
   },
   "/figma/about.png": {
-    "src": "/images/optimized/about-a7f4811fe87c.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoIAAoAA4BaJQBOgCHfoVwAAP60EIXSBSp8SJE/cRstj1QtwDafJqm3AbrHr7ubquqPw9nva8iMIvbhHlyoGK4AAAA="
+    "src": "/images/optimized/about-e264d1fb4ba8.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoIAAoAA4BaJQBOgCHfoVwAAP60EIXRzNelkgWeAWzAw9x/x2bW5utxI7vINFq3lEzN37lC1HyChGOKr9lTuMAA"
   },
   "/figma/cta.png": {
-    "src": "/images/optimized/cta-d4da912eb08a.webp",
+    "src": "/images/optimized/cta-db3c2f9cab57.webp",
     "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoKAAYAA4BaJQBOgBu2QjBmAADgLgPKmq3UC9kjY40dIx+uuc+rMu4HW5zxjSMNAjaEqwAA"
   },
   "/figma/home-hero.png": {
-    "src": "/images/optimized/home-hero-c6fb63f4531e.webp",
+    "src": "/images/optimized/home-hero-a12afc1aa318.webp",
     "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoKAAoAA4BaJZACdAELVxB3YQeAAP6sa9dYMPTt2GpPpB+PdAy1PZufRgNPVBuy4Mt4LECSYjUw3LUlnuJnAl4ANpaZuSNB7fhIAAAA"
   },
   "/figma/logo-allendale.png": {
@@ -104,10 +120,6 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
     "src": "/images/optimized/blog-media-block5-ad8b369e4d9f.webp",
     "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoIAAoAA4BaJZgCdH8AFjXE3QAA/gFyiIfLZ1nL/NhCGMo2eh1j424rq8K0ICyBOVP+KpCY+IibO3Ri5GGIOWA+GoZcwAAA"
   },
-  "/figma/pages/careers-team-image-placeholder.png": {
-    "src": "/images/optimized/careers-team-image-placeholder-94d3e0fecce6.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoFAAoAA4BaJaACdAD0trIEYAD+QDQiWNww3KMppPgaLiTNfcSm5MzvYOwo7lv2+C47o2GZO8byuAAA"
-  },
   "/figma/pages/portfolio-hero-content.png": {
     "src": "/images/optimized/portfolio-hero-content-770a746d7cc6.webp",
     "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoKAAkAA4BaJQBOgCFqYU2XAAD+YWR0V+FoQOPQ+tjhnk8+BY355R/wCJVzzUkNfY+17ZF8SEo9l0dbHDAmdoFRAHI+V4AA"
@@ -119,10 +131,6 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
   "/figma/pages/portfolio-media-block1.png": {
     "src": "/images/optimized/portfolio-media-block1-2526df3813cd.webp",
     "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoKAAoAA4BaJZQCdAEDbiP3mAAA/ukkDmSCUORPO0EVkzGM0ejNFtuwXG2bFbZAQzgWcAAA"
-  },
-  "/figma/pages/portfolio-media-block2.png": {
-    "src": "/images/optimized/portfolio-media-block2-f4a1da9d274e.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoKAAcAA4BaJYwCdADyoLJcY8AA/AiEtHXbNc5rt8BAr2q3exGdpv0v4KXD5WLVL89nQkwNvBOtIdmeAAA="
   },
   "/figma/pages/portfolio-media-block3.png": {
     "src": "/images/optimized/portfolio-media-block3-1b0ad5c2f7b8.webp",
@@ -136,10 +144,6 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
     "src": "/images/optimized/portfolio-media-block5-6f0360d8506d.webp",
     "blurDataURL": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoKAAUAA4BaJYwC7AEVvK2ekAD+6UQedlhZG4EVHT0m0p7cAAA="
   },
-  "/figma/pages/portfolio-media-block6.png": {
-    "src": "/images/optimized/portfolio-media-block6-1a35a950e7cb.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoKAAYAA4BaJZQAAsZ/vXH4APyr51CAH7AEEvfG4SgObZrTdKxTtatEyCqCww7RgTXAAA=="
-  },
   "/figma/pages/portfolio-media-block7.png": {
     "src": "/images/optimized/portfolio-media-block7-29f7d2317f99.webp",
     "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4WAoAAAAQAAAABwAACQAAQUxQSDMAAAAFYBpJsqp5oFC/nJ7/+Vtm/l9iCBERpLGp2w0GD+TxPvn77O6LpQ/Aan50qm3bIkNfAAAAVlA4IEYAAADQAQCdASoIAAoAA4BaJZwAD4hRZV78AAD+ZtyjUSzA+RA/5nBx4MjWupm39qyI93sho3YW/6f0TqXB6ePJ4dihqD0WBwAA"
@@ -147,10 +151,6 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
   "/figma/pages/portfolio-media-block8.png": {
     "src": "/images/optimized/portfolio-media-block8-274d878cce63.webp",
     "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4WAoAAAAQAAAABgAACQAAQUxQSC4AAAAFYBXbVqpDFP6tBKEsgyQhFQnsUIAnFSIilOUmu6sA4EV54BH+RL4R36nJQ3IAVlA4ID4AAADQAQCdASoHAAoAA4BaJZQAAudlk3gUAAD+9F9hRLegJkbi23YcYfNU8+dxaVe/588ekFXP8Vp+NlL/sjHAAA=="
-  },
-  "/figma/pages/services-hero-content.png": {
-    "src": "/images/optimized/services-hero-content-49e1707689f8.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoFAAoAA4BaJaACdAD0trIy6AD+QDQiWNww3KMppPgaLiTNX6tXVMalgZkCbxtNz6c2KjHaD2OAwIAA"
   },
   "/figma/pages/services-media-block2.png": {
     "src": "/images/optimized/services-media-block2-9d9db4ae1f94.webp",
@@ -161,20 +161,16 @@ export const imageAssets: Record<string, { src: string; blurDataURL?: string }> 
     "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAgCdASoGAAoAA4BaJYgCdH8GJ/gfhXv3HtvAAP3ftra+0ov8D5KVc6RTfvX3kXrkbu6mhs0oEs3J6MqdQmqo1GvXdLSwAAA="
   },
   "/figma/project-allendale.png": {
-    "src": "/images/optimized/project-allendale-94e760549f8c.webp",
+    "src": "/images/optimized/project-allendale-bc7bfb51bd89.webp",
     "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAQCdASoKAAYAA4BaJYwCdAEVFAKHWAAA/t9iimur64ig3TR+SuGsSmNEAHnriLmZNAAA"
   },
   "/figma/project-david-reid.png": {
-    "src": "/images/optimized/project-david-reid-48948977f0e8.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoKAAYAA4BaJQBOgCICn7WPwQAAzizfBa7TObTAiISScZo7wSXM1pMQfFzxoeMn2cmvoAAA"
+    "src": "/images/optimized/project-david-reid-587b328116da.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAgCdASoKAAYAA4BaJQBOgCICn5YUgIgAAM4s3wWu0zm0wIiEknGaO8ElzNgAofShs6nfnjNljAkAAAA="
   },
   "/figma/project-summit.png": {
-    "src": "/images/optimized/project-summit-66bd606423fc.webp",
+    "src": "/images/optimized/project-summit-8aa2e7184803.webp",
     "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoKAAcAA4BaJbACdADZkOOAAPZEGIRJDDOBnFOCkMoLrM5pyAjXEQhJpn1gbfpGas8hQ3GWgj0eaEn7ixfoAwiNWBQAAA=="
-  },
-  "/figma/showreel.png": {
-    "src": "/images/optimized/showreel-59d5c7996cb1.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACwAQCdASoKAAUAA4BaJYwCdADZlN2AAP7n9c95b6zmeD5ceOPwJX9EjVtV/+TPiyoqgAAA"
   },
   "/videos/testimonials/allendale-electrical.jpg": {
     "src": "/images/optimized/allendale-electrical-25fe6442b9c9.webp",
