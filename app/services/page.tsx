@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <nav className="service-jump-links" aria-label="Explore services">{serviceDetails.map((service) => <a key={service.id} href={`#${service.id}`}>{service.name}</a>)}</nav>
       {serviceDetails.map((service, index) => (
         <div key={service.id}>
-          {index === 3 && <section className="services-statement"><h2>Not sure what to fix first? <span>Ask us.</span></h2></section>}
+          {index === 3 && <section className="services-statement"><h2>Not sure what to<br />fix first? <span>Ask us.</span></h2></section>}
           <section id={service.id} className={`page-section service-detail ${index % 2 ? "service-detail--reverse" : ""}${index === 0 ? " service-detail--websites" : ""}`}>
             <div className="page-copy"><SectionHeading>{service.prefix ? <>{service.prefix} <span>{service.accent}.</span></> : `${service.name}.`}</SectionHeading><p>{service.copy}</p>
               {service.accordion ? <div className="digital-services">{digitalServices.map((item) => <details key={item.title} name="digital-services"><summary>{item.title}.<span aria-hidden="true">+</span></summary><p>{item.copy}</p><Link href={item.href}>Talk to us</Link></details>)}</div> : <ul className="service-deliverables">{service.features.map((feature) => <li key={feature}>{feature}<Image src="/figma/pages/services-check.svg" alt="" width={18} height={18} /></li>)}</ul>}

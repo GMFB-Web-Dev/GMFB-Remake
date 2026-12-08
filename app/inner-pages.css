@@ -70,7 +70,7 @@
 .digital-services details a { display: inline-block; margin-bottom: 16px; color: #b454ff; font-weight: 700; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: color 180ms ease, text-decoration-color 180ms ease; }
 .digital-services details a:hover, .digital-services details a:focus-visible { color: #fff; text-decoration-color: #b454ff; }
 .services-statement { display: flex; min-height: 375px; align-items: center; background: var(--purple); padding: 49.5px 64px; }
-.services-statement h2 { margin: 0; font-size: clamp(45px, 5.1vw, 74px); font-weight: 800; letter-spacing: -.055em; line-height: 1; text-transform: uppercase; color: #000; }
+.services-statement h2 { margin: 0; font-size: clamp(24px, 8.7vw, 138px); font-weight: 800; letter-spacing: -.055em; line-height: 1; text-transform: uppercase; color: #000; }
 .services-statement span { color: #fff; }
 
 .contact-section, .careers-application { display: grid; grid-template-columns: minmax(0, 500fr) minmax(0, 712fr); align-items: start; gap: 100px; }
@@ -310,7 +310,6 @@
   .service-detail__media, .service-detail--websites .service-detail__media { height: min(590px, 90vw); }
   .service-detail--websites .page-heading { font-size: clamp(40px, 7vw, 58px); }
   .services-statement { min-height: 330px; padding-block: 60px; }
-  .services-statement h2 { font-size: clamp(40px, 7.5vw, 64px); }
   .contact-section { min-height: 0; }
   .contact-section .page-copy > p, .careers-application .page-copy > p { font-size: 17px; }
   .careers-growth { min-height: 0; }
