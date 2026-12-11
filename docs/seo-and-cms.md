@@ -28,6 +28,8 @@ Copy `.env.example` to a gitignored `.env.local` for local setup. Never overwrit
 
 The frontend keeps the six existing source articles only when Payload is completely unconfigured. A configured empty tenant stays empty. Malformed/cross-tenant data and API failures don't silently restore old content. Preserve media URLs across imports; upload replacements under new immutable URLs to avoid old image-optimiser caches.
 
+The production sitemap renders at request time so Vercel cannot retain a deployment-time XML artifact after a CMS webhook. It reads the same tagged blog data cache as the pages; ordinary edits still use revalidation, not rebuilds.
+
 ## Verification
 
 - `npm run lint`
