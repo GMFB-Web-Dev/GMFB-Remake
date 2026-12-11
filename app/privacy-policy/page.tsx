@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
+import { tagManagerId } from "../lib/tracking-config";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({ path: "/privacy-policy",
   title: "Privacy Policy | GMFB",
   description: "How GMFB collects, uses and protects personal information, including website enquiries and career applications, and how to contact us about your privacy.",
-};
+});
 
 export default function PrivacyPolicyPage() {
   return (
@@ -12,7 +14,7 @@ export default function PrivacyPolicyPage() {
       <article className="article-content">
         <Link className="article-back" href="/">Back to home</Link>
         <h1>Privacy <span>policy.</span></h1>
-        <p className="privacy-updated">Last updated: <time dateTime="2026-12-07">7 December 2026</time></p>
+        <p className="privacy-updated">Last updated: <time dateTime="2026-12-11">11 December 2026</time></p>
         <p>GMFB Ltd (Great Marketing for Businesses, “GMFB”, “we”, “us” or “our”) respects your privacy. This policy explains how we handle personal information when you visit gmfb.co.nz, contact us about our services, work with us or apply for a role.</p>
         <div className="article-body privacy-policy__body">
           <h2>Who we are</h2>
@@ -41,7 +43,7 @@ export default function PrivacyPolicyPage() {
 
           <h2>Website information and cookies</h2>
           <p>Our hosting and security providers may process technical information such as your IP address, browser type, requested pages and the time of a request to deliver the website, diagnose problems and prevent misuse.</p>
-          <p>This website does not currently include advertising pixels or analytics cookies. Our hosting providers may use essential technical features for security and website delivery. You can manage cookies through your browser settings. We will update this policy if our use of tracking technologies changes.</p>
+          {tagManagerId() ? <p>We use Google Tag Manager to manage website measurement tags. Depending on the tags configured, analytics or advertising services may use cookies and similar technologies to measure visits, understand how people use our website and measure enquiries. We do not send the names, contact details, enquiry messages or CVs entered in our forms through our website measurement events. You can manage cookies through your browser settings. Google explains its data practices in its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>. Our hosting providers may also use essential technical features for security and website delivery.</p> : <p>This website does not currently include advertising pixels or analytics cookies. Our hosting providers may use essential technical features for security and website delivery. You can manage cookies through your browser settings. We will update this policy if our use of tracking technologies changes.</p>}
 
           <h2>Who we share information with</h2>
           <p>Your information is available to the GMFB team members and service providers who need it for the purposes described in this policy. These may include providers of website hosting, email delivery, business communications and recruitment administration.</p>

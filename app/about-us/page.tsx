@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
 import Image from "@/app/components/site-image";
 import { ButtonLink, CallToAction, Media, PageHero, SectionHeading } from "../components/site-ui";
 import { pageCopy } from "../lib/page-copy";
 
-export const metadata: Metadata = { title: "About us | GMFB", description: "Meet Andrew and Steven, the team behind GMFB and practical growth for Kiwi trade and construction businesses." };
+export const metadata: Metadata = pageMetadata({ path: "/about-us", title: "About us | GMFB", description: "Meet Andrew and Steven, the team behind GMFB and practical growth for Kiwi trade and construction businesses." });
 
 export default function AboutPage() {
   return (

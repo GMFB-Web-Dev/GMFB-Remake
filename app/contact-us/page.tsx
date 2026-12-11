@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
 import { EnquiryForm } from "../components/enquiry-form";
 import { PageHero, SectionHeading } from "../components/site-ui";
 import { pageCopy } from "../lib/page-copy";
 
-export const metadata: Metadata = { title: "Contact us | GMFB", description: "Tell us about your business. Contact GMFB in Auckland for practical marketing, websites and business growth support throughout New Zealand." };
+export const metadata: Metadata = pageMetadata({ path: "/contact-us", title: "Contact us | GMFB", description: "Tell us about your business. Contact GMFB in Auckland for practical marketing, websites and business growth support throughout New Zealand." });
 
 export default function ContactPage() {
   return (

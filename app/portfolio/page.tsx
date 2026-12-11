@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
 import { optimizedImageSource } from "../lib/image-assets";
 import { StoryGrid } from "../components/home-interactions";
 import { ProjectCarousel } from "../components/project-carousel";
 import { CallToAction, Media, PageHero, SectionHeading } from "../components/site-ui";
 
-export const metadata: Metadata = { title: "Portfolio | GMFB", description: "Explore websites, marketing, content and capability work GMFB has created for Kiwi trade and construction businesses." };
+export const metadata: Metadata = pageMetadata({ path: "/portfolio", title: "Portfolio | GMFB", description: "Explore websites, marketing, content and capability work GMFB has created for Kiwi trade and construction businesses." });
 
 const websites = [
   { title: "Mitchell Construction", category: "Builders", image: "/figma/pages/portfolio-media-block3.png", href: "https://mitchellconstruction.co.nz/" },

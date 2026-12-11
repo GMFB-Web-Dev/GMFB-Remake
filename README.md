@@ -28,7 +28,7 @@ npm run start -- --hostname 127.0.0.1 --port 8080
 | Blog | `/blog` | `2004:8102` |
 | Careers | `/careers` | `2052:832` |
 
-Blog entries have individual `/blog/[slug]` routes using the redesigned titles and images, with full article bodies migrated from the original GMFB website and the supplied blog document. The category filters work in the browser. Portfolio website and capability carousels advance automatically, and capability cards offer PDF viewing and downloads.
+Blog entries have individual `/blog/[slug]` routes using the redesigned titles and images, with full article bodies migrated from the original GMFB website and the supplied blog document. These remain the default until the Payload tenant is configured; then published CMS posts, metadata and sitemap entries update through the authenticated revalidation webhook without rebuilding. The category filters work in the browser. Portfolio website and capability carousels advance automatically, and capability cards offer PDF viewing and downloads.
 
 The shared navigation and footer live in `app/components`, with navigation destinations in `app/lib/navigation.ts`. About us links directly to its page; Services has a page link and submenu toggle. Homepage service rows link to their corresponding Services sections. The redesigned footer includes service links, page navigation, info@gmfb.co.nz and 021 249 2619. The header stays visible while scrolling, and all page heroes include the header within one viewport.
 
@@ -55,8 +55,18 @@ David Reid Homes, Summit Builders and Allendale Electrical project links open th
 ## Check
 
 ```sh
+npm run lint
 npm run build
 npm run test:enquiries
+npm run test:blog
 ```
 
 The enquiry tests use Node’s built-in TypeScript support (Node 22.6+ with `--experimental-strip-types`) and mock the Resend request; they do not send real emails.
+
+## SEO, tracking and CMS
+
+See [SEO and CMS setup](docs/seo-and-cms.md) for canonical metadata, robots/sitemap behaviour, GTM `GTM-WMCKDQ6Z`, analytics events and Vercel environment setup. `.env.example` contains configuration names and no secrets.
+
+Copy the complete [Payload VPS prompt](docs/payload-vps-prompt.md) into the SSH-connected Codex chat. It specifies tenant isolation, the content/delivery contract, migration of all six articles from `content/payload-blog-seed.json`, reliable webhooks and the report to send back to this chat. No real Payload endpoint or credentials are installed yet.
+
+The full mock CMS lifecycle test is `npm run test:blog:integration` (port 8080 must be free). It builds with synthetic CMS environment values; run `npm run build` afterwards to restore the normal preview. The new blog test runner's module-resolution hook requires Node 22.15+ (verified with Node 24).

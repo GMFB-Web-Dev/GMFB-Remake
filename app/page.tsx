@@ -1,6 +1,9 @@
+import { pageMetadata } from "./lib/site";
 import Image from "@/app/components/site-image";
 import { ServiceList, StoryGrid } from "./components/home-interactions";
 import { ButtonLink } from "./components/site-ui";
+
+export const metadata = pageMetadata({ path: "/", title: "GMFB — Websites & Marketing for NZ Businesses", description: "Win more work with GMFB. Websites, digital marketing, lead generation, sales systems and tendering support for New Zealand trade and construction businesses." });
 
 const clientLogos = [
   { src: "/figma/logo-vos.png", alt: "Visionary Outdoor Solutions", className: "w-[145px]" },

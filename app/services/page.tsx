@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
 import Image from "@/app/components/site-image";
 import Link from "next/link";
 import { ButtonLink, CallToAction, Media, PageHero, SectionHeading } from "../components/site-ui";
 import { serviceDetails } from "../lib/service-details";
 
-export const metadata: Metadata = { title: "Services | GMFB", description: "Websites, digital services, lead generation, sales systems, tendering, consulting and strategy to help your business win work." };
+export const metadata: Metadata = pageMetadata({ path: "/services", title: "Services | GMFB", description: "Websites, digital services, lead generation, sales systems, tendering, consulting and strategy to help your business win work." });
 
 const digitalServices = [
   { title: "Google Ads", copy: "Reach people searching for the work you do, with campaigns built around the right enquiries.", href: "/contact-us#enquiry" },

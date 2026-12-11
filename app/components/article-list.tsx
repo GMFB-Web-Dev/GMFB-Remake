@@ -3,11 +3,11 @@
 import Image from "@/app/components/site-image";
 import Link from "next/link";
 import { useState } from "react";
-import { articles } from "../lib/articles";
+import type { ArticleSummary } from "../lib/blog-contract";
 
 const filters = ["All", "Marketing", "Websites", "Sales"];
 
-export function ArticleList() {
+export function ArticleList({ articles }: { articles: ArticleSummary[] }) {
   const [filter, setFilter] = useState("All");
   const visible = articles.filter((article) => filter === "All" || article.filter === filter);
   return (

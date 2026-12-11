@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { trackSuccessfulForm } from "../lib/analytics";
 
 export function EnquiryForm({ application = false }: { application?: boolean }) {
   const [status, setStatus] = useState("");
@@ -31,6 +32,7 @@ export function EnquiryForm({ application = false }: { application?: boolean }) 
       const response = await fetch("/api/enquiry", { method: "POST", body: data, signal: AbortSignal.timeout(25000) });
       const result = await response.json().catch(() => ({ error: "We couldn’t send your message. Please try again or email support@gmfb.co.nz." }));
       if (!response.ok || result.success !== true) throw new Error(result.error || "We couldn’t send your message. Please try again.");
+      if (!data.get("website")) trackSuccessfulForm(application);
       setStatus(application ? "Thanks — your application and CV have been sent. We’ll be in touch." : "Thanks — your enquiry has been sent. We’ll be in touch.");
       form.reset();
       requestId.current = null;

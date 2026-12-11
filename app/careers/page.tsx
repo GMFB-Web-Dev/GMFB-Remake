@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
 import { EnquiryForm } from "../components/enquiry-form";
 import { ButtonLink, CallToAction, Media, PageHero, SectionHeading } from "../components/site-ui";
 import { pageCopy } from "../lib/page-copy";
 
-export const metadata: Metadata = { title: "Careers | GMFB", description: "Good people. Good work. Big energy. Build practical skills, take ownership and grow your career with the GMFB team." };
+export const metadata: Metadata = pageMetadata({ path: "/careers", title: "Careers | GMFB", description: "Good people. Good work. Big energy. Build practical skills, take ownership and grow your career with the GMFB team." });
 
 export default function CareersPage() {
   return (

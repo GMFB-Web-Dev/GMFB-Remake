@@ -8,6 +8,10 @@
     "start": "next start",
     "images:optimize": "node scripts/optimize-images.mjs",
     "test:enquiries": "node --experimental-strip-types --test tests/enquiry.test.mjs",
+    "test:blog": "node --experimental-strip-types --import ./tests/register-ts.mjs --test tests/blog.test.mjs",
+    "test:blog:integration": "node tests/blog-integration.mjs",
+    "test:seo:preview": "node tests/seo-preview.mjs",
+    "content:export": "node --experimental-strip-types scripts/export-blog-seed.mjs",
     "lint": "eslint"
   },
   "dependencies": {
